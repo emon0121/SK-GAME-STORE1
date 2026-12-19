@@ -6,36 +6,27 @@ let allProducts = [];
 
 async function loadProducts() {
   const box = document.getElementById("productList");
-
-  if (!box) {
-    console.error("productList element not found!");
-    return;
-  }
+  if (!box) return;
 
   try {
-    const response = await fetch("products.json?v=2", {
+    const response = await fetch("products.json?v=3", {
       cache: "no-store"
     });
 
-    if (!response.ok) {
-      throw new Error("Products file could not be loaded");
-    }
+    if (!response.ok) throw new Error("Products loading failed");
 
     const data = await response.json();
 
     if (!Array.isArray(data)) {
-      throw new Error("Invalid products.json format");
+      throw new Error("Invalid products data");
     }
 
     allProducts = data;
-
     showProducts(allProducts);
 
-    console.log("Products loaded:", allProducts.length);
-
   } catch (error) {
-    console.error("Product loading error:", error);
-    box.textContent = "Products could not be loaded. Please try again.";
+    console.error(error);
+    box.textContent = "Products could not be loaded.";
   }
 }
 
@@ -45,39 +36,55 @@ async function loadProducts() {
 
 function showProducts(list) {
   const box = document.getElementById("productList");
-
   if (!box) return;
 
   box.innerHTML = "";
 
   list.forEach(p => {
-
     const card = document.createElement("div");
     card.className = "product";
 
-    const img = document.createElement("img");
-    img.src = p.image;
-    img.alt = p.name;
-    img.loading = "lazy";
+    const soldCount = Number(p.sold) || 0;
 
-    const name = document.createElement("h4");
-    name.textContent = p.name;
+    const hasOffer = Boolean(p.offerEnd);
+    const offerEnd = hasOffer
+      ? new Date(p.offerEnd).getTime()
+      : 0;
 
-    const price = document.createElement("p");
-    price.textContent = p.price;
+    const isExpired = hasOffer &&
+      (!Number.isFinite(offerEnd) || Date.now() >= offerEnd);
 
-    const sold = document.createElement("div");
-    sold.className = "sold";
+    const offerHTML = hasOffer
+      ? isExpired
+        ? `<div class="offer-expired">⏰ Offer Expired</div>`
+        : `
+          <div class="offer-timer" data-end="${offerEnd}">
+            ⏳ OFFER ENDS IN
+            <div class="countdown">Loading...</div>
+          </div>
+        `
+      : "";
 
-    const soldCount = Number(p.sold);
+    card.innerHTML = `
+      <img src="${p.image}" alt="${p.name}">
+      <h4></h4>
+      <p class="current-price"></p>
+      ${
+        p.originalPrice
+          ? `<del>${p.originalPrice}</del>`
+          : ""
+      }
+      ${
+        p.discount
+          ? `<span class="discount">${p.discount}</span>`
+          : ""
+      }
+      ${offerHTML}
+      <div class="sold">🔥 ${soldCount} sold</div>
+    `;
 
-    sold.textContent =
-      `🔥 ${Number.isFinite(soldCount) ? soldCount : 0} sold`;
-
-    card.appendChild(img);
-    card.appendChild(name);
-    card.appendChild(price);
-    card.appendChild(sold);
+    card.querySelector("h4").textContent = p.name;
+    card.querySelector(".current-price").textContent = p.price;
 
     card.addEventListener("click", () => {
       localStorage.setItem("product", JSON.stringify(p));
@@ -86,7 +93,40 @@ function showProducts(list) {
 
     box.appendChild(card);
   });
+
+  updateCountdowns();
 }
+
+// ======================
+// COUNTDOWN TIMER
+// ======================
+
+function updateCountdowns() {
+  document.querySelectorAll(".offer-timer").forEach(timer => {
+    const end = Number(timer.dataset.end);
+    const remaining = end - Date.now();
+
+    if (remaining <= 0 || !Number.isFinite(end)) {
+      timer.className = "offer-expired";
+      timer.textContent = "⏰ Offer Expired";
+      return;
+    }
+
+    const days = Math.floor(remaining / 86400000);
+    const hours = Math.floor((remaining % 86400000) / 3600000);
+    const minutes = Math.floor((remaining % 3600000) / 60000);
+    const seconds = Math.floor((remaining % 60000) / 1000);
+
+    const output = timer.querySelector(".countdown");
+
+    if (output) {
+      output.textContent =
+        `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+  });
+}
+
+setInterval(updateCountdowns, 1000);
 
 // ======================
 // CATEGORY FILTER
@@ -107,7 +147,6 @@ function filterCategory(cat) {
 // ======================
 
 if (window.Telegram && Telegram.WebApp) {
-
   Telegram.WebApp.ready();
 
   const user = Telegram.WebApp.initDataUnsafe?.user;
@@ -122,7 +161,6 @@ if (window.Telegram && Telegram.WebApp) {
 // ======================
 
 document.addEventListener("DOMContentLoaded", () => {
-
   const container = document.getElementById("balloon-container");
 
   if (!container) return;
@@ -136,13 +174,10 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   for (let i = 0; i < 20; i++) {
-
     const balloon = document.createElement("div");
 
     balloon.className = "balloon";
-
     balloon.style.left = Math.random() * 100 + "vw";
-
     balloon.style.background =
       colors[Math.floor(Math.random() * colors.length)];
 
@@ -151,9 +186,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     container.appendChild(balloon);
 
-    setTimeout(() => {
-      balloon.remove();
-    }, 7000);
+    setTimeout(() => balloon.remove(), 7000);
   }
 });
 
