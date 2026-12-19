@@ -1,14 +1,35 @@
 [
   {
     "id": 1,
-  "name": "Goblins Miner",
-  "price": "৳5000",
-  "category": "Premium",
-  "sold": 90,
-  "image": "assets/images/goblin1.png"
+    "name": "Freecash Course – Game Bypass",
+    "price": "৳8000",
+    "originalPrice": "৳20000",
+    "discount": "60% OFF",
+    "category": "Premium",
+    "sold": 0,
+    "image": "assets/images/freecash-course.png",
+    "description": "Complete A to Z Freecash Game Offers Training",
+    "features": [
+      "A to Z Game Offers Training",
+      "Game Offer Completion Strategies",
+      "Account Verification Guidelines",
+      "Free Tools and Resources",
+      "Practical Learning Sessions",
+      "Opportunity to Work with Our Team After Course Completion"
+    ],
+    "badge": "SPECIAL OFFER",
+    "offerLimit": "First 10 Students Only"
   },
   {
     "id": 2,
+    "name": "Goblins Miner",
+    "price": "৳5000",
+    "category": "Premium",
+    "sold": 90,
+    "image": "assets/images/goblin1.png"
+  },
+  {
+    "id": 3,
     "name": "Dice Dreams Unlimited Coin",
     "price": "৳3000",
     "category": "Trending",
@@ -16,7 +37,7 @@
     "image": "assets/images/dice2.png"
   },
   {
-    "id": 3,
+    "id": 4,
     "name": "Wishing Well 3000M Upgrades",
     "price": "৳2000",
     "category": "Trending",
@@ -24,7 +45,7 @@
     "image": "assets/images/well.png"
   },
   {
-    "id": 4,
+    "id": 5,
     "name": "Forest Cleaner",
     "price": "৳2500",
     "category": "Trending",
@@ -32,7 +53,7 @@
     "image": "assets/images/forest.png"
   },
   {
-    "id": 5,
+    "id": 6,
     "name": "Magnet Miner",
     "price": "৳3000",
     "category": "Premium",
@@ -40,7 +61,7 @@
     "image": "assets/images/miner.png"
   },
   {
-    "id": 6,
+    "id": 7,
     "name": "Magnet Miner Winter Edition",
     "price": "৳2500",
     "category": "Premium",
@@ -48,7 +69,7 @@
     "image": "assets/images/edition.png"
   },
   {
-    "id": 7,
+    "id": 8,
     "name": "River Dash",
     "price": "৳2000",
     "category": "Trending",
@@ -56,7 +77,7 @@
     "image": "assets/images/river.png"
   },
   {
-    "id": 8,
+    "id": 9,
     "name": "Wild Fish",
     "price": "৳2500",
     "category": "Trending",
@@ -64,7 +85,7 @@
     "image": "assets/images/wild.png"
   },
   {
-    "id": 9,
+    "id": 10,
     "name": "Freezer Frenzy",
     "price": "৳2500",
     "category": "Premium",
@@ -72,7 +93,7 @@
     "image": "assets/images/frenzy.png"
   },
   {
-    "id": 10,
+    "id": 11,
     "name": "River Rush",
     "price": "৳2000",
     "category": "Trending",
@@ -80,7 +101,7 @@
     "image": "assets/images/rush.png"
   },
   {
-    "id": 11,
+    "id": 12,
     "name": "Chaos Cruiser",
     "price": "৳1500",
     "category": "Trending",
@@ -88,7 +109,7 @@
     "image": "assets/images/chaos.png"
   },
   {
-    "id": 12,
+    "id": 13,
     "name": "Scuba Diver",
     "price": "৳1500",
     "category": "Trending",
@@ -96,7 +117,7 @@
     "image": "assets/images/diver.png"
   },
   {
-    "id": 13,
+    "id": 14,
     "name": "The Parachute",
     "price": "৳2000",
     "category": "Premium",
@@ -104,7 +125,7 @@
     "image": "assets/images/the.png"
   },
   {
-    "id": 14,
+    "id": 15,
     "name": "Egg Catcher",
     "price": "৳1000",
     "category": "Trending",
@@ -112,7 +133,7 @@
     "image": "assets/images/egg.png"
   },
   {
-    "id": 15,
+    "id": 16,
     "name": "USA Driving Licences",
     "price": "৳5500",
     "category": "Premium",
@@ -120,7 +141,7 @@
     "image": "assets/images/usa.png"
   },
   {
-    "id": 16,
+    "id": 17,
     "name": "USA FREECASH VERIFIED",
     "price": "৳7500",
     "category": "Premium",
